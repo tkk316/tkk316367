@@ -1,26 +1,29 @@
-// Replace a value with the filename you upload at the repository root.
-// Example: unit01-shadow-wood: 'my-shadow-photo.jpg'
-// Leave a value empty until the matching image has been added; the designed placeholder remains visible.
+// Remove the former issue-date suffix from the journal wordmark without changing its layout.
+document.querySelector('.wordmark').textContent = 'REFLECTIVE JOURNAL';
+
+// Image files stay in their uploaded folders. Unit 03 has no files in the current repository tree,
+// so those three image containers intentionally keep their existing designed placeholders.
 const imageFiles = {
-  'unit01-shadow-wood': '',
-  'unit01-window-curtain': '',
-  'unit01-painting': '',
-  'unit01-photographic-plate': '',
-  'unit02-cyanotype': '',
-  'unit02-james-turrell': '',
+  'unit01-shadow-wood': 'Unit 01/木地板光影.png',
+  'unit01-window-curtain': 'Unit 01/窗簾.png',
+  'unit01-painting': 'Unit 01/繪畫.png',
+  'unit01-photographic-plate': 'Unit 01/攝影.png',
+  'unit02-cyanotype': 'Unit 02/Cyanotype.jpg',
+  'unit02-james-turrell': 'Unit 02/James Turrell.png',
   'unit03-zoetrope': '',
   'unit03-akinori-goto-01': '',
   'unit03-akinori-goto-02': '',
-  'unit05-digital-art-01': '',
-  'unit05-digital-art-02': ''
+  'unit05-digital-art-01': 'Unit 05/Digital Art.png',
+  'unit05-digital-art-02': 'Unit 05/Digital Art2.png'
 };
 
-// Using ./ keeps images relative to the project site, including GitHub Pages project URLs.
+// Encode folder/file names but keep every URL relative to the project site.
 document.querySelectorAll('[data-image]').forEach((button) => {
   const filename = imageFiles[button.dataset.image];
   if (!filename) return;
+  const relativePath = filename.split('/').map(encodeURIComponent).join('/');
   const image = document.createElement('img');
-  image.src = `./${filename}`;
+  image.src = `./${relativePath}`;
   image.alt = button.getAttribute('aria-label').replace(/^Open image:\s*/i, '');
   image.loading = 'lazy';
   image.addEventListener('error', () => {
