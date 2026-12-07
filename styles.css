@@ -52,3 +52,82 @@
   .image-frame,.nav-link,.enter-button{transition:none}
   .image-frame:hover,.image-frame:focus-visible,.enter-button:hover{transform:none}
 }
+
+
+
+
+
+/* ===== Atmospheric Art Journal Effects ===== */
+
+/* Soft moving light on the cover */
+.cover-page {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 18% 25%, rgba(220,231,234,.42), transparent 48%),
+    radial-gradient(ellipse at 82% 72%, rgba(225,232,223,.48), transparent 46%),
+    var(--ivory);
+  background-size: 140% 140%;
+  animation: ambient-light 20s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-light {
+  from { background-position: 0% 0%; }
+  to { background-position: 100% 100%; }
+}
+
+/* Gentle breathing movement */
+.cover-shape {
+  animation: shape-breathe 12s ease-in-out infinite alternate;
+}
+
+.shape-sage {
+  animation-delay: -4s;
+}
+
+.shape-cream {
+  animation-delay: -8s;
+}
+
+@keyframes shape-breathe {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.06); }
+}
+
+/* Subtle image hover */
+.image-frame img {
+  transition: transform .8s ease;
+}
+
+.image-frame:hover img {
+  transform: scale(1.02);
+}
+
+/* Elegant navigation hover */
+.nav-link,
+.enter-button {
+  transition: color .35s ease, border-color .35s ease;
+}
+
+.enter-button span {
+  display: inline-block;
+  transition: transform .35s ease;
+}
+
+.enter-button:hover span {
+  transform: translateX(5px);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .cover-page,
+  .cover-shape {
+    animation: none !important;
+  }
+
+  .image-frame img,
+  .nav-link,
+  .enter-button,
+  .enter-button span {
+    transition: none !important;
+  }
+}
