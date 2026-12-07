@@ -4,55 +4,118 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* Atmospheric cover light, image hover, and understated navigation motion */
-.cover-page{
-  position:relative;
-  isolation:isolate;
+
+/* ===== Soft Atmospheric Light on Cover ===== */
+
+.cover-page {
+  position: relative;
+  isolation: isolate;
+  background: var(--ivory);
+  animation: none;
+}
+
+.cover-page::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  z-index: -1;
+  pointer-events: none;
+
   background:
-    radial-gradient(ellipse at 18% 28%, rgba(220,231,234,.58) 0%, rgba(220,231,234,0) 34%),
-    radial-gradient(ellipse at 78% 22%, rgba(225,232,223,.56) 0%, rgba(225,232,223,0) 36%),
-    radial-gradient(ellipse at 68% 82%, rgba(230,228,223,.62) 0%, rgba(230,228,223,0) 38%),
-    #F7F5F0;
-  background-size:125% 125%, 130% 130%, 118% 118%, auto;
-  background-position:0% 20%, 100% 10%, 55% 100%, 0 0;
-  animation:cover-atmosphere 18s ease-in-out infinite alternate;
+    radial-gradient(
+      ellipse at 18% 25%,
+      rgba(255,255,255,.9) 0%,
+      rgba(255,255,255,0) 48%
+    ),
+    radial-gradient(
+      ellipse at 75% 35%,
+      rgba(220,231,234,.65) 0%,
+      transparent 52%
+    ),
+    radial-gradient(
+      ellipse at 65% 85%,
+      rgba(225,232,223,.7) 0%,
+      transparent 48%
+    ),
+    linear-gradient(
+      120deg,
+      transparent 25%,
+      rgba(255,255,255,.42) 48%,
+      transparent 72%
+    );
+
+  background-size: 150% 150%, 160% 160%, 150% 150%, 180% 180%;
+  background-position: 0% 20%, 100% 20%, 50% 100%, 0% 50%;
+  filter: blur(35px);
+  opacity: .65;
+  animation: soft-light-flow 22s ease-in-out infinite alternate;
 }
 
-.cover-art{overflow:hidden}
-
-.shape-blue,.shape-sage,.shape-cream{
-  will-change:transform;
-  transform-origin:center;
-  animation:cover-breathe 16s ease-in-out infinite alternate;
-}
-.shape-blue{animation-delay:-2s}
-.shape-sage{animation-delay:-7s;animation-duration:19s}
-.shape-cream{animation-delay:-11s;animation-duration:17s}
-
-.image-frame{transition:transform .7s cubic-bezier(.22,.61,.36,1),filter .7s ease}
-.image-frame:hover{transform:scale(1.02)}
-.image-frame:focus-visible{transform:scale(1.01)}
-
-.nav-link,.enter-button{transition:color .35s ease,border-color .35s ease}
-.nav-link:hover{color:#343632}
-.enter-button{transition:color .35s ease,border-color .35s ease,transform .35s ease}
-.enter-button:hover{color:#343632;border-color:#343632;transform:translateX(2px)}
-
-@keyframes cover-atmosphere{
-  0%{background-position:0% 20%,100% 10%,55% 100%,0 0}
-  50%{background-position:8% 8%,92% 28%,48% 92%,0 0}
-  100%{background-position:-5% 32%,108% 16%,62% 84%,0 0}
-}
-@keyframes cover-breathe{
-  0%{scale:1}
-  100%{scale:1.018}
+/* Keep the original artwork still */
+.shape-blue,
+.shape-sage,
+.shape-cream {
+  animation: none;
 }
 
-@media(prefers-reduced-motion:reduce){
-  .cover-page,.shape-blue,.shape-sage,.shape-cream{animation:none}
-  .image-frame,.nav-link,.enter-button{transition:none}
-  .image-frame:hover,.image-frame:focus-visible,.enter-button:hover{transform:none}
+/* Gentle image hover */
+.image-frame {
+  transition: transform .7s cubic-bezier(.22,.61,.36,1), filter .7s ease;
 }
 
+.image-frame:hover {
+  transform: scale(1.02);
+}
+
+/* Navigation hover */
+.nav-link,
+.enter-button {
+  transition: color .35s ease, border-color .35s ease;
+}
+
+.nav-link:hover {
+  color: #343632;
+}
+
+.enter-button:hover {
+  color: #343632;
+  border-color: #343632;
+  transform: translateX(2px);
+}
+
+@keyframes soft-light-flow {
+  0% {
+    opacity: .42;
+    background-position: 0% 20%, 100% 20%, 50% 100%, 0% 50%;
+  }
+
+  50% {
+    opacity: .78;
+    background-position: 20% 5%, 80% 45%, 60% 85%, 40% 40%;
+  }
+
+  100% {
+    opacity: .5;
+    background-position: 8% 35%, 95% 10%, 40% 95%, 100% 60%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-page::before {
+    animation: none;
+  }
+
+  .image-frame,
+  .nav-link,
+  .enter-button {
+    transition: none;
+  }
+
+  .image-frame:hover,
+  .enter-button:hover {
+    transform: none;
+  }
+}
 
 
 
