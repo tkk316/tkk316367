@@ -45,6 +45,14 @@ const timelineStyle = document.createElement('style');
 timelineStyle.textContent = `
 .page{position:relative}
 .question-timeline{position:absolute;z-index:2;right:52px;top:118px;width:174px;color:var(--ink,#343632)}
+.chapter-04 .question-timeline{
+  position:absolute;
+  top:118px;
+  right:20px;
+  left:auto;
+  width:174px;
+  margin:0;
+}
 .question-timeline-heading{margin:0 0 18px;font:400 18px/1.2 var(--serif,Georgia,serif)}
 .question-timeline-subtitle{margin:0 0 20px;color:var(--muted,#85847E);font:10px/1.6 var(--sans,Arial,sans-serif)}
 .question-timeline-list{position:relative;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:15px}
