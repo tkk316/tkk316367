@@ -33,7 +33,90 @@ document.querySelectorAll('[data-image]').forEach((button) => {
   button.classList.add('has-image');
 });
 
+// Five-stage "What Is Art?" journey timeline, generated consistently on the cover and every unit.
+const timelineStages = [
+  ['First Encounter', '初識'],
+  ['First Exploration', '初探'],
+  ['Searching', '求索'],
+  ['Realisation', '體悟'],
+  ['Beyond', '延展']
+];
+const timelineStyle = document.createElement('style');
+timelineStyle.textContent = `
+.page{position:relative}
+.question-timeline{position:absolute;z-index:2;right:52px;top:118px;width:174px;color:var(--ink,#343632)}
+.question-timeline-heading{margin:0 0 18px;font:400 18px/1.2 var(--serif,Georgia,serif)}
+.question-timeline-subtitle{margin:0 0 20px;color:var(--muted,#85847E);font:10px/1.6 var(--sans,Arial,sans-serif)}
+.question-timeline-list{position:relative;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:15px}
+.question-timeline-list:before,.question-timeline-list:after{content:"";position:absolute;left:6px;top:8px;width:1px;height:calc(100% - 16px);background:#dedbd4}
+.question-timeline-list:after{height:calc((100% - 16px)*var(--timeline-progress,0));background:#343632;transform:scaleY(1);transform-origin:top;transition:height .65s ease}
+.question-timeline-stage{position:relative;display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:start;min-height:36px}
+.question-timeline-marker{position:relative;z-index:1;display:block;width:13px;height:13px;margin-top:3px;border:1px solid #c9c8c1;border-radius:50%;background:var(--ivory,#F7F5F0);transition:background .45s ease,border-color .45s ease,transform .4s ease}
+.question-timeline-labels{display:flex;flex-direction:column;gap:1px;opacity:.72;transition:opacity .35s ease}
+.question-timeline-en{font:400 11px/1.4 var(--sans,Arial,sans-serif);color:#72736d;transition:color .35s ease,font-weight .35s ease}
+.question-timeline-zh{font:10px/1.4 var(--sans,Arial,sans-serif);color:#a09f98}
+.question-timeline-stage.is-complete .question-timeline-marker,.question-timeline-stage.is-current .question-timeline-marker{background:#343632;border-color:#343632}
+.question-timeline-stage.is-current .question-timeline-marker{animation:timeline-activate .58s ease both}
+.question-timeline-stage.is-current .question-timeline-labels{opacity:1;animation:timeline-label-in .55s ease both}
+.question-timeline-stage.is-current .question-timeline-en{color:#343632;font-weight:600}
+.question-timeline-stage.is-complete .question-timeline-en{color:#50514b}
+@keyframes timeline-activate{0%{transform:scale(.82);background:var(--ivory,#F7F5F0)}65%{transform:scale(1.16)}100%{transform:scale(1)}}
+@keyframes timeline-label-in{from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.cover-page .question-timeline{position:relative;top:auto;right:auto;width:100%;margin:0 0 25px;padding:17px 0 21px;border-top:1px solid var(--line,#d9d6ce);border-bottom:1px solid var(--line,#d9d6ce)}
+.cover-page .question-timeline-heading{margin-bottom:5px;font-size:16px}
+.cover-page .question-timeline-subtitle{margin-bottom:14px}
+.cover-page .question-timeline-list{flex-direction:row;gap:0;justify-content:space-between}
+.cover-page .question-timeline-list:before,.cover-page .question-timeline-list:after{left:6px;right:calc(20% - 6px);top:7px;width:auto;height:1px}
+.cover-page .question-timeline-list:after{width:calc((100% - 24px)*var(--timeline-progress,0));height:1px;max-width:calc(100% - 24px);transition:width .65s ease}
+.cover-page .question-timeline-stage{display:flex;flex-direction:column;gap:6px;min-height:0;width:20%;}
+.cover-page .question-timeline-marker{margin:1px 0 0 1px}
+.cover-page .question-timeline-labels{gap:2px}
+.cover-page .question-timeline-en{font-size:10px}
+.cover-page .question-timeline-zh{font-size:9px}
+@media(max-width:760px){.question-timeline{position:relative;top:auto;right:auto;width:auto;margin:0 0 30px;padding:15px 0 17px;border-top:1px solid var(--line,#d9d6ce);border-bottom:1px solid var(--line,#d9d6ce)}.question-timeline-heading{font-size:16px;margin-bottom:4px}.question-timeline-subtitle{font-size:9px;margin-bottom:13px}.question-timeline-list{display:flex;flex-direction:row;gap:0;justify-content:space-between}.question-timeline-list:before,.question-timeline-list:after{left:6px;right:calc(20% - 6px);top:7px;width:auto;height:1px}.question-timeline-list:after{width:calc((100% - 24px)*var(--timeline-progress,0));height:1px;max-width:calc(100% - 24px);transition:width .65s ease}.question-timeline-stage{display:flex;flex-direction:column;gap:6px;min-height:0;width:20%;}.question-timeline-marker{margin:1px 0 0 1px}.question-timeline-labels{gap:2px}.question-timeline-en{font-size:clamp(7px,2.1vw,10px);line-height:1.3}.question-timeline-zh{font-size:9px}.cover-page .question-timeline{margin-bottom:20px}}
+@media(prefers-reduced-motion:reduce){.question-timeline-marker,.question-timeline-list:after,.question-timeline-labels{transition:none!important;animation:none!important}}
+`;
+document.head.append(timelineStyle);
 const pages = [...document.querySelectorAll('[data-page]')];
+const timelineNodes = new Map();
+pages.forEach((page) => {
+  const aside = document.createElement('aside');
+  aside.className = 'question-timeline';
+  aside.setAttribute('aria-label', 'What Is Art? — five stages of reflection');
+  aside.innerHTML = '<h2 class="question-timeline-heading">What Is Art?</h2><p class="question-timeline-subtitle">Five units, five stages of reflection, one continuing question.</p>';
+  const list = document.createElement('ol');
+  list.className = 'question-timeline-list';
+  timelineStages.forEach(([english, chinese], index) => {
+    const item = document.createElement('li');
+    item.className = 'question-timeline-stage';
+    item.dataset.stageIndex = String(index);
+    item.innerHTML = `<span class="question-timeline-marker" aria-hidden="true"></span><span class="question-timeline-labels"><span class="question-timeline-en">${String(index + 1).padStart(2, '0')} — ${english}</span><span class="question-timeline-zh" lang="zh-Hant">${chinese}</span></span>`;
+    list.append(item);
+  });
+  aside.append(list);
+  const coverLayout = page.querySelector('.cover-layout');
+  const chapterHeading = page.querySelector('.chapter-heading, .quiet-heading');
+  if (page.dataset.page === 'cover' && coverLayout) coverLayout.after(aside);
+  else if (chapterHeading) chapterHeading.after(aside);
+  else page.prepend(aside);
+  timelineNodes.set(page.dataset.page, { aside, list });
+});
+
+function updateTimeline(pageId) {
+  const currentIndex = pageId === 'cover' ? -1 : Number(pageId.slice(-2)) - 1;
+  const timeline = timelineNodes.get(pageId);
+  if (!timeline) return;
+  timeline.list.style.setProperty('--timeline-progress', String(Math.max(0, currentIndex) / 4));
+  timeline.list.querySelectorAll('.question-timeline-stage').forEach((stage, index) => {
+    const complete = currentIndex >= 0 && index < currentIndex;
+    const current = index === currentIndex;
+    stage.classList.toggle('is-complete', complete);
+    stage.classList.toggle('is-current', current);
+    if (current) stage.setAttribute('aria-current', 'step');
+    else stage.removeAttribute('aria-current');
+  });
+}
+
 const navLinks = [...document.querySelectorAll('[data-page-link]')];
 const chapterNav = document.getElementById('chapter-nav');
 const menuToggle = document.getElementById('menu-toggle');
@@ -62,6 +145,7 @@ function setPage(pageId, updateHistory = true) {
   const index = pages.findIndex((item) => item.dataset.page === pageId);
   statusLabel.textContent = pageId === 'cover' ? 'COVER / 05' : `UNIT ${String(index).padStart(2, '0')} / 05`;
   progressBar.style.width = `${(index / 5) * 100}%`;
+  updateTimeline(pageId);
   chapterNav.classList.remove('is-open');
   menuToggle.setAttribute('aria-expanded', 'false');
   window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
