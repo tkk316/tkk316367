@@ -44,7 +44,7 @@ const timelineStages = [
 const timelineStyle = document.createElement('style');
 timelineStyle.textContent = `
 .page{position:relative}
-.question-timeline{position:absolute;z-index:2;right:52px;top:118px;width:174px;color:var(--ink,#343632)}
+.question-timeline{position:absolute;z-index:2;right:20px;top:118px;width:174px;color:var(--ink,#343632)}
 .chapter-04 .question-timeline{
   position:absolute;
   top:118px;
