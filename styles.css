@@ -6,58 +6,35 @@
 
 /* ===== Dreamy Moving Light ===== */
 
-.cover-page {
-  position: relative;
-  isolation: isolate;
-  background: #F7F5F0;
-}
-
-
 .cover-page::before {
   content: "";
   position: absolute;
-  inset: -35%;
+  inset: -50%;
   z-index: 0;
   pointer-events: none;
 
   background:
-    radial-gradient(ellipse at 20% 30%,
-      rgba(255,255,255,.98) 0%,
-      rgba(255,255,255,.5) 25%,
-      transparent 65%),
-    radial-gradient(ellipse at 75% 25%,
-      rgba(151,187,194,.8) 0%,
-      rgba(151,187,194,.3) 35%,
-      transparent 70%),
-    radial-gradient(ellipse at 70% 75%,
-      rgba(166,187,151,.8) 0%,
-      rgba(166,187,151,.3) 35%,
-      transparent 70%),
-    radial-gradient(ellipse at 30% 80%,
-      rgba(220,190,157,.75) 0%,
-      rgba(220,190,157,.25) 35%,
-      transparent 70%);
+    radial-gradient(circle at 20% 30%,
+      rgba(255,255,255,1) 0%,
+      rgba(255,255,255,.85) 22%,
+      transparent 48%),
 
-  filter: blur(85px);
-  opacity: .8;
-  animation: dreamy-light 45s ease-in-out infinite alternate;
+    radial-gradient(circle at 75% 25%,
+      rgba(75,145,160,.8) 0%,
+      rgba(75,145,160,.45) 25%,
+      transparent 50%),
+
+    radial-gradient(circle at 65% 75%,
+      rgba(105,145,75,.8) 0%,
+      rgba(105,145,75,.4) 25%,
+      transparent 50%),
+
+    radial-gradient(circle at 30% 80%,
+      rgba(205,145,85,.8) 0%,
+      rgba(205,145,85,.4) 25%,
+      transparent 50%);
+
+  filter: blur(55px);
+  opacity: .95;
+  animation: dreamy-light 60s ease-in-out infinite alternate;
 }
-
-@keyframes dreamy-light {
-  0% {
-    opacity: .45;
-    transform: translate(-8%, -5%) scale(.9);
-  }
-  50% {
-    opacity: 1;
-    transform: translate(7%, 5%) scale(1.15);
-  }
-  100% {
-    opacity: .5;
-    transform: translate(-4%, 8%) scale(1);
-  }
-}
-
-}
-
-
