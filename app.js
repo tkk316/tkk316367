@@ -52,6 +52,7 @@ timelineStyle.textContent = `
   left:auto;
   width:174px;
   margin:0;
+  transform:translateX(0);
 }
 .question-timeline-heading{margin:0 0 18px;font:400 18px/1.2 var(--serif,Georgia,serif)}
 .question-timeline-subtitle{margin:0 0 20px;color:var(--muted,#85847E);font:10px/1.6 var(--sans,Arial,sans-serif)}
