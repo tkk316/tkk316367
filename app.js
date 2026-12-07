@@ -1,62 +1,137 @@
-const entries = [
-  { title: '一個讓我停下來的念頭', prompts: ['哪個觀點最觸動你？', '它如何改變你的理解？'], placeholder: '從一個真實的觸動開始。哪段課堂討論、延伸閱讀或 Moodle 資源讓你停下來多想了一會？寫下它帶來的疑問或新的觀看角度，再連結到你自己的經驗。' },
-  { title: '讓閱讀彼此對話', prompts: ['哪些材料互相呼應？', '你看見了���麼張力？'], placeholder: '把兩個想法放在一起看看。課程閱讀與相關資源在哪裡互相呼應，又在哪裡提出不同觀點？不必逐篇摘要，試著說明這些對話如何推進了你的思考。' },
-  { title: '想法如何走進我的專題', prompts: ['你如何運用課程概念？', '過程中有何取捨？'], placeholder: '回到你的學期專題：哪些課程啟發或閱讀材料影響了你的選擇？你如何把想法轉化為研究問題、方法或創作決定？也可以寫下過程中的猶豫與取捨。' },
-  { title: '改變中的觀點', prompts: ['你曾經怎麼想？', '現在有何不同？'], placeholder: '選一個你現在看得不太一樣的議題。是什麼經驗、閱讀或討論讓你的立場開始移動？寫下改變的過程，以及仍未解開、值得繼續追問的部分。' },
-  { title: '帶著新的自己往前走', prompts: ['你學會了什麼？', '這如何影響你的成長？'], placeholder: '回望整個學習歷程：你對自己、自己的學習方式或未來實踐有了什麼新的認識？挑選一兩個具體時刻，寫下它們如何累積成改變，以及你想帶走什麼。' }
-];
+// Replace a value with the filename you upload at the repository root.
+// Example: unit01-shadow-wood: 'my-shadow-photo.jpg'
+// Leave a value empty until the matching image has been added; the designed placeholder remains visible.
+const imageFiles = {
+  'unit01-shadow-wood': '',
+  'unit01-window-curtain': '',
+  'unit01-painting': '',
+  'unit01-photographic-plate': '',
+  'unit02-cyanotype': '',
+  'unit02-james-turrell': '',
+  'unit03-zoetrope': '',
+  'unit03-akinori-goto-01': '',
+  'unit03-akinori-goto-02': '',
+  'unit05-digital-art-01': '',
+  'unit05-digital-art-02': ''
+};
 
-const list = document.getElementById('entry-list');
-const storageKey = 'fieldnotes-reflection-journal-v1';
-let saved = {};
-try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch { saved = {}; }
-
-function countWords(text) {
-  const trimmed = text.trim();
-  if (!trimmed) return 0;
-  const latinWords = (trimmed.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) || []).length;
-  const cjkChars = (trimmed.match(/[\u3400-\u9fff\uf900-\ufaff]/g) || []).length;
-  const otherWords = trimmed.replace(/[\u3400-\u9fff\uf900-\ufaff]/g, ' ').trim().split(/\s+/).filter(Boolean).length;
-  return cjkChars + Math.max(latinWords, otherWords - latinWords);
-}
-
-function updateProgress() {
-  const started = entries.filter((_, i) => (saved[i] || '').trim().length > 0).length;
-  document.getElementById('progress-text').textContent = `${started} / 5 篇已開始`;
-  document.getElementById('progress-fill').style.width = `${started * 20}%`;
-  entries.forEach((_, i) => {
-    const state = document.getElementById(`state-${i}`);
-    if (!state) return;
-    const complete = countWords(saved[i] || '') >= 250;
-    state.textContent = complete ? '已達約 250 字' : ((saved[i] || '').trim() ? '持續書寫中' : '尚未開始');
-    state.classList.toggle('done', complete);
+// Using ./ keeps images relative to the project site, including GitHub Pages project URLs.
+document.querySelectorAll('[data-image]').forEach((button) => {
+  const filename = imageFiles[button.dataset.image];
+  if (!filename) return;
+  const image = document.createElement('img');
+  image.src = `./${filename}`;
+  image.alt = button.getAttribute('aria-label').replace(/^Open image:\s*/i, '');
+  image.loading = 'lazy';
+  image.addEventListener('error', () => {
+    image.remove();
+    button.classList.remove('has-image');
   });
-}
-
-entries.forEach((entry, i) => {
-  const card = document.createElement('article');
-  card.className = 'entry-card';
-  card.innerHTML = `<div class="entry-number">0${i + 1}</div><div class="entry-main"><div class="entry-title-row"><h3 class="entry-title">${entry.title}</h3><span class="entry-state" id="state-${i}"></span></div><div class="entry-prompts">${entry.prompts.map(p => `<span class="prompt-chip">${p}</span>`).join('')}</div><textarea class="entry-editor" id="entry-${i}" aria-label="第 ${i + 1} 篇反思日誌" placeholder="${entry.placeholder}" spellcheck="true"></textarea><div class="entry-footer"><span class="word-count"><strong id="count-${i}">0</strong> 字 <span>· 建議約 300 字</span></span><a href="#entry-${Math.min(i + 1, 4)}" ${i === 4 ? 'hidden' : ''}>${i === 4 ? '' : '下一篇 ↓'}</a></div></div>`;
-  list.appendChild(card);
-  const editor = card.querySelector('textarea');
-  editor.value = saved[i] || '';
-  editor.addEventListener('input', () => {
-    saved[i] = editor.value;
-    document.getElementById(`count-${i}`).textContent = countWords(editor.value);
-    try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch { /* Storage may be disabled or full. */ }
-    updateProgress();
-  });
-  document.getElementById(`count-${i}`).textContent = countWords(editor.value);
+  button.append(image);
+  button.classList.add('has-image');
 });
 
-updateProgress();
-document.getElementById('export-button').addEventListener('click', () => {
-  const markdown = entries.map((entry, i) => `## 0${i + 1}｜${entry.title}\n\n${(saved[i] || '').trim() || '（尚未撰寫）'}`).join('\n\n---\n\n');
-  const blob = new Blob([`# 學習的回聲｜課程反思日誌\n\n${markdown}\n`], { type: 'text/markdown;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = '學習的回聲-反思日誌.md';
-  link.click();
-  URL.revokeObjectURL(url);
+const pages = [...document.querySelectorAll('[data-page]')];
+const navLinks = [...document.querySelectorAll('[data-page-link]')];
+const chapterNav = document.getElementById('chapter-nav');
+const menuToggle = document.getElementById('menu-toggle');
+const progressBar = document.getElementById('reading-progress');
+const statusLabel = document.getElementById('chapter-status');
+const backToTop = document.getElementById('back-to-top');
+let activePage = 'cover';
+let scrollTicking = false;
+
+function setPage(pageId, updateHistory = true) {
+  const page = pages.find((item) => item.dataset.page === pageId);
+  if (!page) return;
+  activePage = pageId;
+  pages.forEach((item) => {
+    const active = item === page;
+    item.hidden = !active;
+    item.classList.toggle('is-active', active);
+    item.setAttribute('aria-hidden', String(!active));
+  });
+  navLinks.forEach((link) => {
+    const current = link.dataset.pageLink === pageId;
+    link.classList.toggle('is-current', current);
+    if (current) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  const index = pages.findIndex((item) => item.dataset.page === pageId);
+  statusLabel.textContent = pageId === 'cover' ? 'COVER / 05' : `UNIT ${String(index).padStart(2, '0')} / 05`;
+  progressBar.style.width = `${(index / 5) * 100}%`;
+  chapterNav.classList.remove('is-open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+  window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  if (updateHistory && location.hash !== `#${pageId}`) history.pushState({ pageId }, '', `#${pageId}`);
+  updateScrollUI();
+}
+
+navLinks.forEach((link) => link.addEventListener('click', (event) => {
+  event.preventDefault();
+  setPage(link.dataset.pageLink);
+}));
+document.querySelectorAll('[data-go]').forEach((button) => button.addEventListener('click', () => setPage(button.dataset.go)));
+window.addEventListener('popstate', () => setPage(location.hash.slice(1) || 'cover', false));
+menuToggle.addEventListener('click', () => {
+  const open = chapterNav.classList.toggle('is-open');
+  menuToggle.setAttribute('aria-expanded', String(open));
 });
+
+function updateScrollUI() {
+  const pageIndex = pages.findIndex((page) => page.dataset.page === activePage);
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const fraction = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+  progressBar.style.width = `${Math.min(100, ((pageIndex + fraction) / 5) * 100)}%`;
+  backToTop.classList.toggle('is-visible', window.scrollY > 360);
+  scrollTicking = false;
+}
+window.addEventListener('scroll', () => {
+  if (!scrollTicking) {
+    window.requestAnimationFrame(updateScrollUI);
+    scrollTicking = true;
+  }
+}, { passive: true });
+backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightbox-image');
+const lightboxCaption = document.getElementById('lightbox-caption');
+document.querySelectorAll('.image-frame').forEach((button) => button.addEventListener('click', () => {
+  const image = button.querySelector('img');
+  if (!image) return; // Temporary abstract placeholders are deliberately not broken image links.
+  lightboxImage.src = image.src;
+  lightboxImage.alt = image.alt;
+  const caption = button.closest('figure')?.querySelector('figcaption')?.textContent.trim() || '';
+  lightboxCaption.textContent = caption;
+  lightboxCaption.hidden = !caption;
+  lightbox.showModal();
+}));
+document.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
+lightbox.addEventListener('click', (event) => {
+  if (event.target === lightbox) lightbox.close();
+});
+lightbox.addEventListener('close', () => { lightboxImage.removeAttribute('src'); });
+
+const likeButton = document.getElementById('like-button');
+const heartBurst = document.getElementById('heart-burst');
+likeButton.addEventListener('click', () => {
+  const liked = likeButton.getAttribute('aria-pressed') !== 'true';
+  likeButton.setAttribute('aria-pressed', String(liked));
+  likeButton.textContent = liked ? 'Liked' : 'Like';
+  if (!liked) return;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (let i = 0; i < 6; i += 1) {
+    const heart = document.createElement('span');
+    heart.className = 'heart';
+    heart.textContent = '♥';
+    heart.style.setProperty('--drift', `${(i - 2.5) * 20 + (Math.random() * 12 - 6)}px`);
+    heart.style.left = `${(i - 2.5) * 9}px`;
+    if (reducedMotion) heart.style.animation = 'none';
+    heartBurst.append(heart);
+    window.setTimeout(() => heart.remove(), reducedMotion ? 100 : 1800);
+  }
+});
+
+const initialPage = location.hash.slice(1);
+setPage(pages.some((page) => page.dataset.page === initialPage) ? initialPage : 'cover', false);

@@ -1,58 +1,139 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f3ec">
-  <meta name="description" content="一份記錄課程靈感、閱讀與個人成長的反思日誌。">
-  <title>學習的回聲 — 課程反思日誌</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#F7F5F0">
+  <meta name="description" content="A reflective journal on art, images, light, movement, machines and digital worlds.">
+  <title>Reflective Journal — Art &amp; Technology</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="回到首頁"><span class="brand-mark">回</span><span>FIELDNOTES <i>/ 學習手記</i></span></a>
-    <nav aria-label="主要導覽"><a href="#journal">五篇手記</a><a href="#about">寫作方向</a></nav>
-    <button class="export-button" id="export-button" type="button"><span aria-hidden="true">↗</span> 匯出日誌</button>
+  <a class="skip-link" href="#cover">Skip to journal</a>
+  <header class="site-header">
+    <div class="progress-track" aria-hidden="true"><span id="reading-progress"></span></div>
+    <div class="header-inner">
+      <a class="wordmark" href="#cover" data-page-link="cover" aria-label="Reflective Journal, cover">REFLECTIVE JOURNAL <span>／</span> 2024—25</a>
+      <div class="chapter-status" aria-live="polite"><span id="chapter-status">COVER / 05</span><span class="status-rule"></span></div>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="chapter-nav">Chapters <span aria-hidden="true">＋</span></button>
+    </div>
+    <nav class="chapter-nav" id="chapter-nav" aria-label="Journal chapters">
+      <a href="#cover" data-page-link="cover" class="nav-link is-current">Cover</a>
+      <a href="#unit-01" data-page-link="unit-01" class="nav-link">01 <span>Where images begin</span></a>
+      <a href="#unit-02" data-page-link="unit-02" class="nav-link">02 <span>Drawing of light</span></a>
+      <a href="#unit-03" data-page-link="unit-03" class="nav-link">03 <span>Moving images</span></a>
+      <a href="#unit-04" data-page-link="unit-04" class="nav-link">04 <span>Machine and art</span></a>
+      <a href="#unit-05" data-page-link="unit-05" class="nav-link">05 <span>Digital art</span></a>
+    </nav>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> A SEMESTER IN REFLECTION</p>
-        <h1>學習，不只發生在<br><em>課堂之中。</em></h1>
-        <p class="hero-intro">五段課程旅程，五次重新觀看。記下閱讀帶來的觸動、想法如何走進你的專題，以及你正在成為怎樣的學習者。</p>
-        <a class="start-link" href="#journal">開始書寫 <span>↓</span></a>
+  <main>
+    <section class="page cover-page is-active" id="cover" data-page="cover" aria-labelledby="cover-title">
+      <div class="cover-layout">
+        <div class="cover-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> ART &amp; TECHNOLOGY · LEARNING JOURNEY</p>
+          <h1 id="cover-title">REFLECTIVE<br><em>JOURNAL</em></h1>
+          <p class="cover-intro">A collection of thoughts on learning to look, make, and see differently.</p>
+          <button class="text-button enter-button" type="button" data-go="unit-01">Enter Journal <span aria-hidden="true">↗</span></button>
+          <p class="cover-index">FIVE CHAPTERS <span>·</span> A PERSONAL RECORD</p>
+        </div>
+        <div class="cover-art" aria-label="Abstract composition of layered translucent forms" role="img">
+          <div class="cover-shape shape-blue"></div><div class="cover-shape shape-sage"></div><div class="cover-shape shape-cream"></div>
+          <div class="cover-orbit orbit-a"></div><div class="cover-orbit orbit-b"></div>
+          <span class="cover-art-label label-top">A STUDY IN<br>LOOKING</span><span class="cover-art-label label-bottom">FIG. 01 <i>—</i> LIGHT / FORM</span>
+        </div>
       </div>
-      <div class="hero-art" aria-label="抽象日光與層疊紙頁的插畫" role="img">
-        <div class="sun"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="paper paper-back"></div><div class="paper paper-front"><span>NOTES<br>ON<br>GROWING</span><i>01 — 05</i></div>
-        <span class="art-caption">IDEAS TAKE ROOT<br>WHEN WE RETURN TO THEM.</span>
-        <span class="art-index">FIG. 01</span>
-      </div>
-      <div class="hero-meta"><span>反思日誌</span><span>五篇 × 約 300 字</span><span>一段持續中的旅程</span></div>
+      <div class="cover-footer"><span>AN ART &amp; TECHNOLOGY JOURNAL</span><span>SCROLL OR SELECT A CHAPTER TO BEGIN <b>↓</b></span></div>
     </section>
 
-    <section class="journal-section" id="journal">
-      <div class="section-heading">
-        <div><p class="eyebrow">YOUR REFLECTIVE JOURNAL</p><h2>把想法，慢慢寫下來。</h2></div>
-        <p>不必重述課堂內容。從一個念頭、一段閱讀，或一次改變開始。</p>
+    <section class="page chapter chapter-01" id="unit-01" data-page="unit-01" aria-labelledby="unit-01-title" hidden>
+      <div class="chapter-heading"><p class="eyebrow">UNIT 01 <span class="eyebrow-line"></span> LOOKING AGAIN</p><h2 id="unit-01-title">Where Do Images<br><em>Begin?</em></h2></div>
+      <div class="prose">
+        <p>I had always associated art with things that people deliberately created. Paintings, sculptures, photographs and other visual works were the first things that came to mind. When looking at a piece of art, I would naturally pay attention to its appearance, technique, creativity, or whether I found it beautiful. I rarely thought about what made something art in the first place. Perhaps I had unconsciously placed art within a particular world, separate from the ordinary things I encountered every day.</p>
+        <p>One question from the first class unsettled this familiar understanding: Before photography, where do you find images? I had never considered the question seriously. The examples of shadows, reflections and imprints made me look at images beyond the pictures I was accustomed to seeing. This became particularly interesting when I encountered W. J. T. Mitchell's distinction between an image and a picture. The idea that a picture could be destroyed while the image might continue to exist through memory or other forms of representation made me think about how easily I had treated the two as the same thing. Martha Blassnigg's discussion of images as not only material but also imagined, projected and remembered further complicated this understanding. If an image could exist beyond a physical surface, perhaps its existence was not as dependent on an artist or an artwork as I had assumed.</p>
+        <p>The Camera Obscura assignment brought this question into a more tangible experience. I wanted to recreate the inverted image of the outside world inside a dark room, but the experiment required much more precise conditions than I had anticipated. Light, distance and the surrounding environment all influenced the projection. I found myself fascinated by the idea that an image could be produced simply through the passage of light, without someone having to draw it.</p>
+        <p>I began to wonder whether our understanding of art had been shaped too much by the objects we were accustomed to recognising as artworks. If images could emerge in such unexpected ways, what else might I have overlooked simply because I had never thought to look for it?</p>
       </div>
-      <div class="progress-wrap"><div class="progress-label"><span>你的日誌進度</span><span id="progress-text">0 / 5 篇已開始</span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div>
-      <div class="entry-list" id="entry-list"></div>
-      <p class="privacy-note"><span aria-hidden="true">✳</span> 內容會自動儲存在這個瀏覽器。匯出前，請記得妥善備份。</p>
+      <div class="image-section">
+        <p class="eyebrow image-section-label">WHERE DO IMAGES BEGIN?</p>
+        <div class="image-grid two-up">
+          <figure class="journal-figure"><button class="image-frame" type="button" data-image="unit01-shadow-wood" aria-label="Open image: everyday image and shadow, first photograph"><span class="placeholder-art shadow-study"><i></i><b></b></span><span class="placeholder-note">IMAGE 01 <small>ADD YOUR PHOTOGRAPH</small></span></button></figure>
+          <figure class="journal-figure"><button class="image-frame" type="button" data-image="unit01-window-curtain" aria-label="Open image: everyday image and shadow, second photograph"><span class="placeholder-art window-study"><i></i><b></b></span><span class="placeholder-note">IMAGE 02 <small>ADD YOUR PHOTOGRAPH</small></span></button></figure>
+        </div>
+        <p class="image-caption">Opening image — Images formed inadvertently in daily life.</p>
+        <div class="image-grid two-up art-pair">
+          <figure class="journal-figure"><button class="image-frame" type="button" data-image="unit01-painting" aria-label="Open image: painting"><span class="placeholder-art painting-study"><i></i><b></b></span><span class="placeholder-note">IMAGE 03 <small>ADD YOUR PAINTING IMAGE</small></span></button></figure>
+          <figure class="journal-figure"><button class="image-frame" type="button" data-image="unit01-photographic-plate" aria-label="Open image: photography"><span class="placeholder-art photo-study"><i></i><b></b></span><span class="placeholder-note">IMAGE 04 <small>ADD YOUR PHOTOGRAPHY IMAGE</small></span></button></figure>
+        </div>
+        <p class="image-caption">A different way of seeing — Painting &amp; Photography.</p>
+      </div>
+      <nav class="chapter-footer" aria-label="Chapter navigation"><a class="previous-link" href="#cover" data-page-link="cover"><small>BACK TO</small><span>Cover</span></a><a class="next-link" href="#unit-02" data-page-link="unit-02"><small>UNIT 02 · NEXT</small><span>Drawing of Light <b aria-hidden="true">→</b></span></a></nav>
     </section>
 
-    <section class="about-section" id="about">
-      <div class="about-mark">“</div>
-      <div class="about-copy"><p class="eyebrow">A NOTE TO YOURSELF</p><h2>反思不是總結，<br>而是看見自己如何改變。</h2><p>每篇約 300 字，選擇五堂課作為起點。連結延伸閱讀、Moodle 資源與你的專題經驗，寫下它們如何相互照亮。可以坦誠、可以有疑問；重要的是讓思路清晰，讓學習留下痕跡。</p></div>
-      <div class="prompt-card"><span class="prompt-number">A GENTLE PROMPT</span><p>「這個想法，<br>讓我開始重新思考……」</p><span class="prompt-footer">先寫下第一個真實的念頭。</span></div>
+    <section class="page chapter chapter-02" id="unit-02" data-page="unit-02" aria-labelledby="unit-02-title" hidden>
+      <div class="chapter-heading"><p class="eyebrow">UNIT 02 <span class="eyebrow-line"></span> ATTENDING TO LIGHT</p><h2 id="unit-02-title">Drawing of <em>Light</em></h2><p class="chapter-subtitle">Making the Invisible Visible</p></div>
+      <div class="prose">
+        <p>After seeing my classmates' Camera Obscura projects, I became aware of how differently we had approached the same assignment. While I had concentrated on the reflection of light, projection and the technical principles behind the experiment, many of their works seemed to carry stories of their own. I began to wonder what I had been missing. If understanding the optical process was not enough, what was I supposed to be looking for in art?</p>
+        <p>I eventually asked Kingsley, “What makes good art?” His answer stayed with me. He described art as a way to make small changes in the world, helping people notice things they might usually overlook. He also saw art could be found in everyday life, where stories help us discover meanings in ordinary things that we might not have noticed before. I listened carefully, although I could not fully grasp what he meant at the time. What I held on to was the idea that an artwork needed a story. It became my first concrete understanding of what I should try to create.</p>
+        <p>For the cyanotype assignment, I spent much more time thinking about what I wanted to express before beginning. Unlike my previous attempt, I was no longer concerned only with how to produce an image; I wanted the image to carry something of my own. The process felt more natural, and I was pleased that others responded positively to the work. At that point, I understood a story as something an artwork needed to communicate. However, the later discussions on light art introduced another way of thinking about how art can create meaning.</p>
+        <p>The lesson on drawing with light introduced another way of thinking about this. James Turrell's and Anthony McCall's works do not simply use light to illuminate an object; they make light itself something to experience. This brought me back to Hartmut Böhme's discussion of the “poverty of experience”: despite the constant stimulation of modern urban life, we may become less attentive to what we actually perceive. The quiet and slowed-down experiences created by light art seem to offer a response to this condition. Rather than adding more things for us to see, they invite us to become aware of seeing itself.</p>
+        <p>Perhaps art does not always need to show us something new. Sometimes, it simply helps us notice what has been there all along.</p>
+      </div>
+      <div class="image-section image-feature-grid">
+        <figure class="journal-figure"><button class="image-frame landscape-frame" type="button" data-image="unit02-cyanotype" aria-label="Open image: my cyanotype artwork"><span class="placeholder-art cyanotype-study"><i></i><b></b></span><span class="placeholder-note">IMAGE 01 <small>ADD YOUR CYANOTYPE</small></span></button><figcaption class="image-caption">My first attempt to give an artwork its own story.</figcaption></figure>
+        <figure class="journal-figure"><button class="image-frame landscape-frame" type="button" data-image="unit02-james-turrell" aria-label="Open image: James Turrell's light art"><span class="placeholder-art light-study"><i></i><b></b></span><span class="placeholder-note">IMAGE 02 <small>ADD JAMES TURRELL IMAGE</small></span></button><figcaption class="image-caption">Light does not merely illuminate a space; it can become an object of direct experience for the viewer.</figcaption></figure>
+      </div>
+      <nav class="chapter-footer" aria-label="Chapter navigation"><a class="previous-link" href="#unit-01" data-page-link="unit-01"><small>UNIT 01 · PREVIOUS</small><span>Where Do Images Begin?</span></a><a class="next-link" href="#unit-03" data-page-link="unit-03"><small>UNIT 03 · NEXT</small><span>Moving Images <b aria-hidden="true">→</b></span></a></nav>
+    </section>
+
+    <section class="page chapter chapter-03" id="unit-03" data-page="unit-03" aria-labelledby="unit-03-title" hidden>
+      <div class="chapter-heading"><p class="eyebrow">UNIT 03 <span class="eyebrow-line"></span> TIME IN MOTION</p><h2 id="unit-03-title">Moving <em>Images</em></h2></div>
+      <div class="prose">
+        <p>When I started the Moving Images exercise, I found myself returning to the same approach I had taken in my first assignment. I made a Zoetrope, spending most of my time understanding how it worked and figuring out how to make the mechanism function properly. Although I remembered that a story was important to an artwork, I still struggled to understand how it could be expressed through moving images. In the end, I returned to what I felt more comfortable with: the technical side of making.</p>
+        <p>Around the same time, I was asked in an interview what my major was and what we actually studied. I tried to explain, but found it surprisingly difficult to put into words. The only explanation I could come up with was that art was something abstract, perhaps involving feelings and ideas that could not easily be expressed through language. The interviewer looked just as puzzled after my explanation as before. That moment left me with more questions. If an artist cannot explain what they are trying to express, do they truly understand their own work? And if they cannot put their thoughts into words, how can others connect with them?</p>
+        <p>Meanwhile, the history of moving images introduced me to another way of thinking about images. From the Phenakistoscope and Zoetrope to Muybridge's motion studies and the development of cinema, still images gradually became a way to explore movement and time. Méliès's films also showed how moving images could go beyond recording what was in front of a camera and create imagined worlds.</p>
+        <p>Perhaps moving images are not simply about making pictures move. Through time, space and different perspectives, they can change how we experience and understand the world around us. I was still unsure how to put this into my own work, but I was beginning to see that getting the mechanism right was only one part of creating something meaningful.</p>
+      </div>
+      <div class="image-section image-feature-grid">
+        <figure class="journal-figure"><button class="image-frame landscape-frame" type="button" data-image="unit03-zoetrope" aria-label="Open image: my Zoetrope"><span class="placeholder-art zoetrope-study"><i></i><b></b></span><span class="placeholder-note">IMAGE 01 <small>ADD YOUR ZOETROPE</small></span></button><figcaption class="image-caption">Zoetrope.</figcaption></figure>
+        <figure class="journal-figure"><button class="image-frame landscape-frame" type="button" data-image="unit03-akinori-goto-01" aria-label="Open image: Akinori Goto's 3D-printed Zoetrope, first view"><span class="placeholder-art motion-study"><i></i><b></b></span><span class="placeholder-note">IMAGE 02 <small>ADD AKINORI GOTO IMAGE</small></span></button><figcaption class="image-caption">Akinori Goto — 3D-printed Zoetrope.</figcaption></figure>
+        <figure class="journal-figure full-width-figure"><button class="image-frame wide-frame" type="button" data-image="unit03-akinori-goto-02" aria-label="Open image: Akinori Goto's 3D-printed Zoetrope, second view"><span class="placeholder-art motion-study motion-study-two"><i></i><b></b></span><span class="placeholder-note">IMAGE 03 <small>ADD AKINORI GOTO IMAGE</small></span></button></figure>
+      </div>
+      <nav class="chapter-footer" aria-label="Chapter navigation"><a class="previous-link" href="#unit-02" data-page-link="unit-02"><small>UNIT 02 · PREVIOUS</small><span>Drawing of Light</span></a><a class="next-link" href="#unit-04" data-page-link="unit-04"><small>UNIT 04 · NEXT</small><span>Machine and Art <b aria-hidden="true">→</b></span></a></nav>
+    </section>
+
+    <section class="page chapter chapter-04" id="unit-04" data-page="unit-04" aria-labelledby="unit-04-title" hidden>
+      <div class="quiet-heading"><p class="eyebrow">UNIT 04 <span class="eyebrow-line"></span> MAKING / MEANING</p><h2 id="unit-04-title">Machine<br>and <em>Art</em></h2></div>
+      <div class="prose quiet-prose">
+        <p>The class introduced me to a different relationship between machines and art. I was particularly interested in how machines could become more than tools for making things. From the intricate automata of the past, such as Jaquet-Droz's The Writer, to Jean Tinguely's mechanical sculptures and Sun Yuan and Peng Yu's I Can't Help Myself, machines could be designed not only to perform functions but also to express ideas and create experiences.</p>
+        <p>For the mechanical toy assignment, I found myself approaching the creative process differently. I started with a small memory from my everyday life, without having a clear idea of what I wanted to express. As I worked on the piece, I gradually found myself reflecting on things I had never consciously thought about before. I was not deliberately trying to put my emotions into the work. It was only after finishing it and looking back that I realised how much of my own feelings and thoughts had quietly found their way into the creation.</p>
+        <p>During the process, I did not consciously try to express my feelings through the work. It was only after submitting it and looking back that I realised how much of myself had quietly become part of the creation. At that moment, I began to understand what art could mean.</p>
+        <p class="quiet-quote">There is a Chinese saying, “大音希聲，大象無形” — The greatest music is often silent, and the greatest form is formless, transcending what our eyes can see and our ears can hear. Some vast things cannot be fully grasped in their entirety; some profound emotions cannot be faithfully conveyed through words alone. Perhaps this is precisely why art exists.</p>
+        <p>And this time, I found that I had genuinely fallen in love with creating.</p>
+      </div>
+      <nav class="chapter-footer" aria-label="Chapter navigation"><a class="previous-link" href="#unit-03" data-page-link="unit-03"><small>UNIT 03 · PREVIOUS</small><span>Moving Images</span></a><a class="next-link" href="#unit-05" data-page-link="unit-05"><small>UNIT 05 · NEXT</small><span>Digital Art <b aria-hidden="true">→</b></span></a></nav>
+    </section>
+
+    <section class="page chapter chapter-05" id="unit-05" data-page="unit-05" aria-labelledby="unit-05-title" hidden>
+      <div class="chapter-heading"><p class="eyebrow">UNIT 05 <span class="eyebrow-line"></span> WORLDS OVERLAPPING</p><h2 id="unit-05-title">Digital <em>Art</em></h2></div>
+      <div class="prose">
+        <p>At first, when I encountered Keiichi Matsuda's work, I thought it looked like a video game interface brought into the real world. It was innovative, but as someone born in the 2000s, I did not find the visual style particularly surprising. Perhaps it had been much more groundbreaking when he first created it, but today, the idea of a digital world overlapping with physical reality no longer feels unfamiliar.</p>
+        <p>It was only when I began experimenting with his approach that I realised how difficult it was to achieve the same effect. In his work, the digital elements seemed to fit naturally into the surrounding environment, without feeling out of place. When I tried to recreate this relationship myself, I discovered how much precision and understanding of space it required. His architectural background suddenly became much more meaningful to me.</p>
+        <p>As I researched his ideas further, I also began to see beyond the visual appearance of his work. Through Hyper-Reality, Matsuda was not simply imagining an entertaining digital interface. He was using design to explore what everyday life might become when technology and data are deeply embedded in our surroundings. His approach to Critical Design particularly interested me: rather than simply creating something functional, design could also raise questions and encourage people to reconsider the society they live in.</p>
+        <p>This made me realise how easily an artwork can be misunderstood when we only look at its surface. Behind an apparently simple visual experience, there may be years of knowledge, observation and thought. An artist's ability does not come from artistic technique alone, but also from developing a deep understanding of a particular field and forming their own perspective within it.</p>
+        <p>It also made me wonder what I would like to devote myself to exploring, and what kind of knowledge I hope to develop in my own creative practice.</p>
+      </div>
+      <div class="image-section final-images" aria-label="Digital art images">
+        <figure class="journal-figure"><button class="image-frame tall-frame" type="button" data-image="unit05-digital-art-01" aria-label="Open digital art image one"><span class="placeholder-art digital-study"><i></i><b></b></span><span class="placeholder-note">IMAGE 01 <small>ADD YOUR IMAGE</small></span></button></figure>
+        <figure class="journal-figure"><button class="image-frame tall-frame" type="button" data-image="unit05-digital-art-02" aria-label="Open digital art image two"><span class="placeholder-art digital-study digital-study-two"><i></i><b></b></span><span class="placeholder-note">IMAGE 02 <small>ADD YOUR IMAGE</small></span></button></figure>
+      </div>
+      <div class="like-area"><p class="eyebrow">THE END OF THIS JOURNEY</p><button class="like-button" id="like-button" type="button" aria-pressed="false">Like</button><span class="heart-burst" id="heart-burst" aria-hidden="true"></span></div>
+      <nav class="chapter-footer" aria-label="Chapter navigation"><a class="previous-link" href="#unit-04" data-page-link="unit-04"><small>UNIT 04 · PREVIOUS</small><span>Machine and Art</span></a><a class="next-link" href="#cover" data-page-link="cover"><small>RETURN TO</small><span>Cover <b aria-hidden="true">↗</b></span></a></nav>
     </section>
   </main>
 
-  <footer><a class="brand" href="#top"><span class="brand-mark">回</span><span>FIELDNOTES <i>/ 學習手記</i></span></a><span>留一點空白，給新的理解。</span><a href="#top" class="back-top">回到頁首 ↑</a></footer>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top of current chapter">↑ <span>TOP</span></button>
+  <dialog class="lightbox" id="lightbox" aria-label="Expanded journal image"><button class="lightbox-close" type="button" aria-label="Close image">×</button><img id="lightbox-image" alt=""><p id="lightbox-caption"></p></dialog>
   <script src="app.js"></script>
 </body>
 </html>
