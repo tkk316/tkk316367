@@ -48,7 +48,7 @@ timelineStyle.textContent = `
 .chapter-04 .question-timeline{
   position:absolute;
   top:118px;
-  right:20px;
+  right:0;
   left:auto;
   width:174px;
   margin:0;
