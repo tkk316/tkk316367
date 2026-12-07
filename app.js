@@ -1,8 +1,7 @@
 // Remove the former issue-date suffix from the journal wordmark without changing its layout.
 document.querySelector('.wordmark').textContent = 'REFLECTIVE JOURNAL';
 
-// Image files stay in their uploaded folders. Unit 03 has no files in the current repository tree,
-// so those three image containers intentionally keep their existing designed placeholders.
+// Image files stay in their uploaded folders. Unit 03 image paths use the exact uploaded filenames.
 const imageFiles = {
   'unit01-shadow-wood': 'Unit 01/木地板光影.png',
   'unit01-window-curtain': 'Unit 01/窗簾.png',
@@ -10,9 +9,9 @@ const imageFiles = {
   'unit01-photographic-plate': 'Unit 01/攝影.png',
   'unit02-cyanotype': 'Unit 02/Cyanotype.jpg',
   'unit02-james-turrell': 'Unit 02/James Turrell.png',
-  'unit03-zoetrope': '',
-  'unit03-akinori-goto-01': '',
-  'unit03-akinori-goto-02': '',
+  'unit03-zoetrope': 'Unit 03/Zoetrope.png',
+  'unit03-akinori-goto-01': 'Unit 03/Akinori Goto 01.png',
+  'unit03-akinori-goto-02': 'Unit 03/Akinori Goto 02.png',
   'unit05-digital-art-01': 'Unit 05/Digital Art.png',
   'unit05-digital-art-02': 'Unit 05/Digital Art2.png'
 };
